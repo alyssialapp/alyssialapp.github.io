@@ -50,7 +50,7 @@
       background-color: #171717; border-left: 3px solid #c9a96e;
       padding: 20px 26px; margin: 30px 0;
     }
-    .encadre ol { padding-left: 20px; margin: 10px 0 0; }
+    .encadre ol, .encadre ul { padding-left: 20px; margin: 10px 0 0; }
 
     .bouton {
       display: inline-block; margin-top: 20px; padding: 10px 22px;
@@ -60,7 +60,7 @@
     }
     .bouton:hover { background-color: #c9a96e; color: #0e0e0e; }
 
-    /* Zone de l'expérience */
+    /* ===== Expérience 1 : recherche visuelle ===== */
     #zone-exp {
       position: relative;
       height: 420px;
@@ -87,6 +87,102 @@
       padding: 6px 16px; border-bottom: 1px solid #2a2a2a; font-size: 15px;
     }
     .note { font-size: 14px; color: #7a7a7a; }
+
+    /* ===== Expérience 2 : paradigme de Posner ===== */
+    #zone-posner {
+      position: relative;
+      height: 380px;
+      background-color: #000000;
+      border: 1px solid #2a2a2a;
+      margin-top: 30px;
+      overflow: hidden;
+    }
+    .posner-cadre {
+      position: absolute;
+      top: 50%;
+      width: 90px;
+      height: 90px;
+      transform: translate(-50%, -50%);
+      border: 3px solid #ffffff;
+      box-sizing: border-box;
+    }
+    #posner-cadre-gauche { left: 20%; }
+    #posner-cadre-droit { left: 80%; }
+    .posner-cadre.allume { border: 6px solid #e8d44d; }
+    #posner-fixation {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 40px;
+      color: #ffffff;
+      line-height: 1;
+    }
+    #posner-cible {
+      position: absolute;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+    #posner-message {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      background-color: rgba(0, 0, 0, 0.88);
+      padding: 20px;
+      font-size: 18px;
+    }
+    #posner-reponse-zone { text-align: center; }
+    #posner-reponse { display: none; }
+    
+    /* ===== Graphique des résultats ===== */
+    #posner-graphique h3 { text-align: center; }
+    .barres {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4%;
+      height: 260px;
+      border-bottom: 1px solid #444444;
+      margin-top: 20px;
+    }
+    .barre-groupe {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 20%;
+      height: 100%;
+    }
+    .valeur { font-size: 14px; color: #ffffff; margin-bottom: 6px; }
+    .barre { width: 70%; }
+    .barre.valide { background-color: #c9a96e; }
+    .barre.invalide { background-color: #6b6b6b; }
+    .etiquettes {
+      display: flex;
+      justify-content: center;
+      gap: 4%;
+      margin-top: 8px;
+    }
+    .etiquettes div {
+      width: 20%;
+      text-align: center;
+      font-size: 13px;
+      color: #a5a5a5;
+      line-height: 1.4;
+    }
+    .interpretation { font-size: 15px; color: #b5b5b5; margin-top: 20px; }
+
+    
 
     .references p {
       padding-left: 2em; text-indent: -2em; font-size: 15px; color: #a5a5a5;
@@ -118,7 +214,7 @@
       Nous ne pouvons pas tout traiter en même temps. L'attention
       sélectionne une partie des informations qui nous entourent et
       laisse le reste de côté. Cette page présente cette fonction et
-      une expérience, programmée en Python, que vous pouvez faire
+      deux expériences, programmées en Python, que vous pouvez faire
       directement en ligne.
     </p>
 
@@ -135,7 +231,11 @@
       faire et tout ce qui peut nous distraire.
     </p>
 
-    <h2>L'expérience : retrouver une lettre</h2>
+    <!-- ================================================= -->
+    <!-- EXPÉRIENCE 1 : RECHERCHE VISUELLE                 -->
+    <!-- ================================================= -->
+
+    <h2>Expérience 1 : retrouver une lettre</h2>
     <p>
       Cette tâche s'inspire des expériences de recherche visuelle
       (Treisman &amp; Gelade, 1980). On mesure le temps nécessaire pour
@@ -152,7 +252,6 @@
       </ol>
     </div>
 
-    <!-- ===== EXPÉRIENCE ===== -->
     <div id="zone-exp">
       <div class="message">Chargement de Python…</div>
     </div>
@@ -171,6 +270,8 @@
       uniquement sur votre écran.
     </p>
 
+    <div id="graphique-rv"></div>
+
     <h3>Ce que l'on s'attend à observer</h3>
     <p>
       Plus il y a de lettres à l'écran, plus la recherche prend de temps.
@@ -179,11 +280,87 @@
       résultat illustre le caractère limité de l'attention.
     </p>
 
+    <!-- ================================================= -->
+    <!-- EXPÉRIENCE 2 : PARADIGME DE POSNER                -->
+    <!-- ================================================= -->
+
+    <h2>Expérience 2 : le paradigme d'indiçage de Posner</h2>
+    <p>
+      Peut-on déplacer son attention sans bouger les yeux ? Posner (1980)
+      a montré que l'attention peut être orientée vers une position de
+      l'espace grâce à un indice. Le regard reste fixé au centre de
+      l'écran, mais l'attention, elle, se déplace. Lorsque la cible
+      apparaît à l'endroit indiqué, elle est détectée plus vite.
+    </p>
+    <p>Deux types d'indices sont comparés :</p>
+    <div class="encadre">
+      <ul>
+        <li><strong>Indice central</strong> : une flèche au centre indique
+          un côté. Il faut l'interpréter, puis orienter volontairement son
+          attention. On parle d'orientation <strong>endogène</strong>.</li>
+        <li><strong>Indice périphérique</strong> : un cadre s'allume sur le
+          côté. Il attire l'attention de façon automatique. On parle
+          d'orientation <strong>exogène</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="encadre">
+      <strong>Déroulement d'un essai</strong>
+      <ol>
+        <li>Fixez la croix au centre de l'écran.</li>
+        <li>Un indice apparaît : une flèche ou un cadre qui s'allume.</li>
+        <li>Un rond blanc apparaît ensuite dans l'un des deux cadres.</li>
+        <li>Appuyez sur <strong>Espace</strong> dès que vous voyez le rond
+          (ou touchez le bouton sur mobile). Gardez les yeux sur la croix.</li>
+      </ol>
+      <p style="margin-bottom:0">
+        L'expérience compte 40 essais et dure environ deux minutes.
+      </p>
+    </div>
+
+    <div id="zone-posner">
+      <div id="posner-cadre-gauche" class="posner-cadre"></div>
+      <div id="posner-cadre-droit" class="posner-cadre"></div>
+      <div id="posner-fixation">+</div>
+      <div id="posner-cible"></div>
+      <div id="posner-message">
+        <p id="posner-texte">Chargement de Python…</p>
+        <button id="posner-depart" class="bouton" style="display:none">Commencer l'expérience</button>
+      </div>
+    </div>
+
+    <div id="posner-reponse-zone">
+      <button id="posner-reponse" class="bouton">Je vois la cible (Espace)</button>
+    </div>
+
+    <p class="note">
+      Aucune donnée n'est enregistrée : vos résultats s'affichent
+      uniquement sur votre écran.
+    </p>
+
+    <div id="posner-graphique"></div>
+
+    <h3>Ce que l'on s'attend à observer</h3>
+    <p>
+      Les essais <strong>valides</strong> (la cible apparaît du côté
+      indiqué) devraient donner des temps de réaction plus courts que les
+      essais <strong>invalides</strong> (la cible apparaît de l'autre
+      côté). Dans les essais invalides, l'attention doit d'abord se
+      désengager du mauvais côté avant de se déplacer vers la cible.
+      Cette différence s'appelle l'<strong>effet de validité</strong>.
+      Ici, l'indice est fiable dans 80 % des essais : il est donc utile
+      de s'y fier.
+    </p>
+
     <h2>Références</h2>
     <div class="references">
       <p>
         Lachaux, J.-P. (2015). <em>Le cerveau funambule : Comprendre et
         apprivoiser son attention grâce aux neurosciences</em>. Odile Jacob.
+      </p>
+      <p>
+        Posner, M. I. (1980). Orienting of attention. <em>Quarterly Journal
+        of Experimental Psychology, 32</em>(1), 3–25.
       </p>
       <p>
         Treisman, A. M., &amp; Gelade, G. (1980). A feature-integration
@@ -197,12 +374,16 @@
     © 2026 Alyssia Lapp · Projet personnel en psychologie cognitive
   </footer>
 
-<!-- ===== CODE PYTHON DE L'EXPÉRIENCE ===== -->
+<!-- ===== CODE PYTHON DES DEUX EXPÉRIENCES ===== -->
 <script type="py">
 import asyncio
 import random
 from pyscript import document, window, when
 from pyodide.ffi import create_proxy
+
+# =====================================================
+# EXPÉRIENCE 1 : RECHERCHE VISUELLE
+# =====================================================
 
 # ---------- PARAMÈTRES ----------
 LETTRES = list("BCDFGHJKLMNPQRSTVWXZ")
@@ -267,9 +448,95 @@ def afficher_resultats(resultats):
     zone.innerHTML = html
 
 
+# ---------- GRAPHIQUE DE L'EXPÉRIENCE 1 ----------
+def moyenne_nombre(resultats, taille, presente):
+    """Comme moyenne(), mais renvoie un nombre (ou None s'il n'y a pas de données)."""
+    temps = [r["temps"] for r in resultats
+             if r["taille"] == taille and r["presente"] == presente and r["correct"]]
+    if not temps:
+        return None
+    return round(sum(temps) / len(temps))
+
+
+def afficher_graphique_rv(resultats):
+    graphique_rv = document.getElementById("graphique-rv")
+    largeur, hauteur = 600, 320
+    gauche, droite, haut, bas = 70, 30, 30, 60   # marges autour du graphique
+
+    # on cherche le temps le plus long pour régler la hauteur du graphique
+    valeurs = []
+    for presente in (True, False):
+        for taille in TAILLES:
+            v = moyenne_nombre(resultats, taille, presente)
+            if v is not None:
+                valeurs.append(v)
+    maximum = max(valeurs) * 1.15 if valeurs else 1000
+
+    # conversion : nombre de lettres -> position x, temps -> position y
+    def x(taille):
+        return gauche + taille / max(TAILLES) * (largeur - gauche - droite)
+
+    def y(temps):
+        return hauteur - bas - temps / maximum * (hauteur - haut - bas)
+
+    svg = f"<svg viewBox='0 0 {largeur} {hauteur}' width='100%'>"
+
+    # les deux axes
+    svg += f"<line x1='{gauche}' y1='{hauteur - bas}' x2='{largeur - droite}' y2='{hauteur - bas}' stroke='#555'/>"
+    svg += f"<line x1='{gauche}' y1='{haut}' x2='{gauche}' y2='{hauteur - bas}' stroke='#555'/>"
+
+    # graduations et titres des axes
+    for taille in TAILLES:
+        svg += f"<text x='{x(taille)}' y='{hauteur - bas + 22}' fill='#a5a5a5' font-size='13' text-anchor='middle'>{taille}</text>"
+    svg += f"<text x='{(gauche + largeur - droite) / 2}' y='{hauteur - 12}' fill='#a5a5a5' font-size='13' text-anchor='middle'>Nombre de lettres à l'écran</text>"
+    milieu = (haut + hauteur - bas) / 2
+    svg += f"<text x='22' y='{milieu}' fill='#a5a5a5' font-size='13' text-anchor='middle' transform='rotate(-90 22 {milieu})'>Temps de réaction (ms)</text>"
+
+    # une courbe pour "cible présente", une pour "cible absente"
+    for presente, couleur in ((True, "#c9a96e"), (False, "#8a8a8a")):
+        points = []
+        for taille in TAILLES:
+            v = moyenne_nombre(resultats, taille, presente)
+            if v is not None:
+                points.append((x(taille), y(v), v))
+        if len(points) > 1:
+            chemin = " ".join(f"{px},{py}" for px, py, v in points)
+            svg += f"<polyline points='{chemin}' fill='none' stroke='{couleur}' stroke-width='3'/>"
+        for px, py, v in points:
+            svg += f"<circle cx='{px}' cy='{py}' r='5' fill='{couleur}'/>"
+            # chiffres sous la courbe "présente", au-dessus de la courbe "absente"
+            if presente:
+                y_texte = py + 22
+            else:
+                y_texte = py - 12
+            svg += f"<text x='{px}' y='{y_texte}' fill='#ffffff' font-size='12' text-anchor='middle'>{v}</text>"
+    svg += "</svg>"
+
+    # légende
+    legende = ("<p style='text-align:center; font-size:14px; color:#a5a5a5'>"
+               "<span style='color:#c9a96e'>●</span> Cible présente &nbsp;&nbsp; "
+               "<span style='color:#8a8a8a'>●</span> Cible absente</p>")
+
+    # pente : combien de millisecondes en plus pour chaque lettre ajoutée
+    texte = ""
+    for presente, nom in ((True, "présente"), (False, "absente")):
+        debut_v = moyenne_nombre(resultats, TAILLES[0], presente)
+        fin_v = moyenne_nombre(resultats, TAILLES[-1], presente)
+        if debut_v is not None and fin_v is not None:
+            pente = round((fin_v - debut_v) / (TAILLES[-1] - TAILLES[0]))
+            texte += f"Cible {nom} : environ <strong>{pente} ms</strong> de plus par lettre ajoutée. "
+    interpretation = ("<p style='font-size:15px; color:#b5b5b5'>" + texte +
+                      "Si les courbes montent, la recherche se fait lettre par lettre : "
+                      "c'est une recherche sérielle, qui demande de l'attention.</p>")
+
+    graphique_rv.innerHTML = ("<h3 style='text-align:center'>Vos temps de réaction selon le nombre de lettres</h3>"
+                              + svg + legende + interpretation)
+
+
 async def experience():
     global reponse_attendue
     bouton_start.style.display = "none"
+    document.getElementById("graphique-rv").innerHTML = ""
 
     # préparation des essais, dans un ordre aléatoire
     essais = [(taille, presente)
@@ -304,11 +571,11 @@ async def experience():
         await asyncio.sleep(0.7)
 
     afficher_resultats(resultats)
+    afficher_graphique_rv(resultats)
     bouton_start.innerText = "Recommencer"
     bouton_start.style.display = "inline-block"
 
 
-# ---------- BOUTONS ET CLAVIER ----------
 @when("click", "#btn-start")
 def lancer(event):
     asyncio.ensure_future(experience())
@@ -332,9 +599,195 @@ def touche_clavier(event):
 
 document.addEventListener("keydown", create_proxy(touche_clavier))
 
-# Python est prêt : on affiche le bouton de départ
 afficher_texte("Prêt·e ?", 22)
 bouton_start.style.display = "inline-block"
+
+
+# =====================================================
+# EXPÉRIENCE 2 : PARADIGME DE POSNER
+# (tous les noms commencent par posner_ pour ne pas
+#  se mélanger avec ceux de l'expérience 1)
+# =====================================================
+
+# ---------- PARAMÈTRES ----------
+POSNER_NB_VALIDES = 16      # essais valides par type d'indice
+POSNER_NB_INVALIDES = 4     # essais invalides par type d'indice (donc 80 % de valides)
+POSNER_FIXATION = 1.0       # durée de la croix seule, en secondes
+POSNER_ISI = 0.3            # intervalle entre l'indice et la cible, en secondes
+
+# ---------- ÉLÉMENTS DE LA PAGE ----------
+posner_cadre_gauche = document.getElementById("posner-cadre-gauche")
+posner_cadre_droit = document.getElementById("posner-cadre-droit")
+posner_fixation = document.getElementById("posner-fixation")
+posner_cible = document.getElementById("posner-cible")
+posner_message = document.getElementById("posner-message")
+posner_texte = document.getElementById("posner-texte")
+posner_depart = document.getElementById("posner-depart")
+posner_bouton_reponse = document.getElementById("posner-reponse")
+posner_graphique = document.getElementById("posner-graphique")
+
+posner_reponse_attendue = None
+posner_en_cours = False     # True pendant l'expérience
+
+
+def posner_preparer_essais():
+    """Crée la liste des 40 essais, puis la mélange."""
+    essais = []
+    for type_indice in ["central", "périphérique"]:
+        for i in range(POSNER_NB_VALIDES):
+            essais.append((type_indice, True))
+        for i in range(POSNER_NB_INVALIDES):
+            essais.append((type_indice, False))
+    random.shuffle(essais)
+    return essais
+
+
+def posner_remettre_a_zero():
+    """Remet l'écran dans son état de départ : la croix et deux cadres blancs."""
+    posner_cadre_gauche.classList.remove("allume")
+    posner_cadre_droit.classList.remove("allume")
+    posner_fixation.textContent = "+"
+    posner_cible.style.display = "none"
+
+
+def posner_montrer_indice(type_indice, cote_indice):
+    if type_indice == "central":
+        # indice central : la croix devient une flèche (orientation endogène)
+        if cote_indice == "gauche":
+            posner_fixation.textContent = "←"
+        else:
+            posner_fixation.textContent = "→"
+    else:
+        # indice périphérique : un cadre s'allume (orientation exogène)
+        if cote_indice == "gauche":
+            posner_cadre_gauche.classList.add("allume")
+        else:
+            posner_cadre_droit.classList.add("allume")
+
+
+def posner_montrer_cible(cote_cible):
+    if cote_cible == "gauche":
+        posner_cible.style.left = "20%"
+    else:
+        posner_cible.style.left = "80%"
+    posner_cible.style.display = "block"
+
+
+def posner_repondre():
+    if posner_reponse_attendue is not None and not posner_reponse_attendue.done():
+        posner_reponse_attendue.set_result(window.performance.now())
+
+
+def posner_moyenne(resultats, type_indice, valide):
+    # on écarte les réponses de moins de 100 ms : ce sont des anticipations
+    temps = [r["temps"] for r in resultats
+             if r["type"] == type_indice and r["valide"] == valide and r["temps"] >= 100]
+    if not temps:
+        return 0
+    return round(sum(temps) / len(temps))
+
+
+def posner_afficher_graphique(resultats):
+    conditions = [
+        ("central", True, "Flèche<br>valide"),
+        ("central", False, "Flèche<br>invalide"),
+        ("périphérique", True, "Cadre<br>valide"),
+        ("périphérique", False, "Cadre<br>invalide"),
+    ]
+    valeurs = [posner_moyenne(resultats, t, v) for t, v, nom in conditions]
+    maximum = max(valeurs) if max(valeurs) > 0 else 1
+
+    html = "<h3>Vos temps de réaction moyens</h3><div class='barres'>"
+    for (t, v, nom), valeur in zip(conditions, valeurs):
+        hauteur = valeur / maximum * 220
+        couleur = "valide" if v else "invalide"
+        html += ("<div class='barre-groupe'>"
+                 f"<div class='valeur'>{valeur} ms</div>"
+                 f"<div class='barre {couleur}' style='height:{hauteur}px'></div>"
+                 "</div>")
+    html += "</div><div class='etiquettes'>"
+    for t, v, nom in conditions:
+        html += f"<div>{nom}</div>"
+    html += "</div>"
+
+    effet_central = valeurs[1] - valeurs[0]
+    effet_periph = valeurs[3] - valeurs[2]
+    html += ("<p class='interpretation'>"
+             f"Effet de validité : <strong>{effet_central} ms</strong> avec la flèche, "
+             f"<strong>{effet_periph} ms</strong> avec le cadre. "
+             "Un effet positif signifie que vous avez été plus rapide quand la cible "
+             "apparaissait du côté indiqué : l'indice a bien orienté votre attention."
+             "</p>")
+    posner_graphique.innerHTML = html
+
+
+async def posner_experience():
+    global posner_reponse_attendue, posner_en_cours
+    posner_en_cours = True
+    posner_message.style.display = "none"
+    posner_graphique.innerHTML = ""
+    posner_bouton_reponse.style.display = "inline-block"
+    resultats = []
+
+    for type_indice, valide in posner_preparer_essais():
+        posner_remettre_a_zero()
+
+        # tirage au sort du côté de l'indice
+        cote_indice = random.choice(["gauche", "droite"])
+        if valide:
+            cote_cible = cote_indice
+        else:
+            if cote_indice == "gauche":
+                cote_cible = "droite"
+            else:
+                cote_cible = "gauche"
+
+        await asyncio.sleep(POSNER_FIXATION)          # la croix seule
+        posner_montrer_indice(type_indice, cote_indice)
+        await asyncio.sleep(POSNER_ISI)               # ISI
+        posner_montrer_cible(cote_cible)
+
+        posner_reponse_attendue = asyncio.get_event_loop().create_future()
+        debut = window.performance.now()       # le chrono démarre
+        fin = await posner_reponse_attendue
+        posner_reponse_attendue = None
+
+        resultats.append({"type": type_indice, "valide": valide,
+                          "temps": round(fin - debut)})
+        posner_remettre_a_zero()
+        await asyncio.sleep(0.5)
+
+    # fin de l'expérience
+    posner_en_cours = False
+    posner_bouton_reponse.style.display = "none"
+    posner_texte.innerHTML = "Terminé, merci !<br>Vos résultats sont affichés sous l'expérience."
+    posner_depart.innerText = "Recommencer"
+    posner_message.style.display = "flex"
+    posner_afficher_graphique(resultats)
+
+
+# ---------- BOUTONS ET CLAVIER ----------
+@when("click", "#posner-depart")
+def posner_lancer(event):
+    asyncio.ensure_future(posner_experience())
+
+
+@when("click", "#posner-reponse")
+def posner_clic(event):
+    posner_repondre()
+
+
+def posner_touche(event):
+    if event.key == " " and posner_en_cours:
+        event.preventDefault()   # évite que la page défile
+        posner_repondre()
+
+
+document.addEventListener("keydown", create_proxy(posner_touche))
+
+# Python est prêt : on affiche le bouton de départ
+posner_texte.innerText = "Prêt·e ?"
+posner_depart.style.display = "inline-block"
 </script>
 
 </body>
